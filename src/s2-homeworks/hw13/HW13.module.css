@@ -1,22 +1,40 @@
 .buttonsContainer {
+    display: flex;
+    gap: 23px;
 }
 
 .responseContainer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 88px 0 26px;
 }
 
 .imageContainer {
+    text-align: right;
+    flex: 0 0 50%;
+    padding: 0 27px;
 }
 
 .image {
 }
 
 .textContainer{
+    flex: 0 0 50%;
+    padding: 0 63px;
 }
 
 .code {
+    font-size: 30px;
+    font-weight: 600;
+    margin-bottom: 16px;
 }
 
 .text {
+    margin-bottom: 16px;
+    font-size: 16px;
+    font-weight: 500;
+    white-space: pre-line;
 }
 .info {
 }

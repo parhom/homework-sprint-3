@@ -36,15 +36,36 @@ const HW13 = () => {
             .then((res) => {
                 setCode('Код 200!')
                 setImage(success200)
-                // дописать
-
+                setText('...всё ок)\n код 200 - обычно означает что скорее всего всё ок)')
+                setInfo('')
             })
             .catch((e) => {
                 // дописать
-
+                switch (e.response.status) {
+                    case 500 :
+                        setCode('Ошибка 500!')
+                        setImage(error500)
+                        setText('эмитация ошибки на сервере\n ошибка 500 - обычно означает что что-то сломалось на сервере, например база данных)')
+                        setInfo('')
+                        break
+                    case 400 :
+                        setCode('Ошибка 400!')
+                        setImage(error400)
+                        setText('Ты не отправил success в body вообще!\n ошибка 400 - обычно означает что скорее всего фронт\n отправил что-то не то на бэк!')
+                        setInfo('')
+                        break
+                    default:
+                        setCode('Error!')
+                        setImage(errorUnknown)
+                        setText('Network Error\n AxiosError')
+                        setInfo('')
+                        break
+                }
             })
     }
-
+    
+    const disabled = info !== ''
+    
     return (
         <div id={'hw13'}>
             <div className={s2.hwTitle}>Homework #13</div>
@@ -54,36 +75,32 @@ const HW13 = () => {
                     <SuperButton
                         id={'hw13-send-true'}
                         onClick={send(true)}
-                        xType={'secondary'}
-                        // дописать
-
+                        xType={'default'}
+                        disabled={disabled}
                     >
                         Send true
                     </SuperButton>
                     <SuperButton
                         id={'hw13-send-false'}
                         onClick={send(false)}
-                        xType={'secondary'}
-                        // дописать
-
+                        xType={'default'}
+                        disabled={disabled}
                     >
                         Send false
                     </SuperButton>
                     <SuperButton
                         id={'hw13-send-undefined'}
                         onClick={send(undefined)}
-                        xType={'secondary'}
-                        // дописать
-
+                        xType={'default'}
+                        disabled={disabled}
                     >
                         Send undefined
                     </SuperButton>
                     <SuperButton
                         id={'hw13-send-null'}
                         onClick={send(null)} // имитация запроса на не корректный адрес
-                        xType={'secondary'}
-                        // дописать
-
+                        xType={'default'}
+                        disabled={disabled}
                     >
                         Send null
                     </SuperButton>
